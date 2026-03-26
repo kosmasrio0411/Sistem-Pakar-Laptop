@@ -9,7 +9,12 @@ let diagnosisResult = [];
 let firedRules      = [];
 let qaAnswers        = {};
 let qaHistory        = [];
-let qaCurrentSymptom = null;
+let qaCurrentSymptRom = null;
+const CF_WEIGHT = {
+  YES: 1.0,
+  UNSURE: 0.3,
+  NO: 0.0
+};
 
 // ── NAVIGATION ──
 let currentPage = 1;
@@ -102,9 +107,18 @@ function renderQA() {
     const g = GEJALA.find(x => x.id === entry.id);
     const label = g ? g.label : entry.id;
     chatEl.innerHTML += `<div class="qa-msg assistant"><div class="qa-avatar">🤖</div><div class="qa-bubble"><div class="qa-question-num">Pertanyaan #${i + 1}</div>Apakah Anda mengalami: <strong>${label}</strong>?</div></div>`;
-    const aIcon = entry.weight >= 1.0 ? '✅' : entry.weight > 0 ? '🤔' : '❌';
-    const aClass = entry.weight >= 1.0 ? 'yes' : entry.weight > 0 ? 'unsure' : 'no';
-    const aText = entry.weight >= 1.0 ? 'Ya, saya mengalami ini' : entry.weight > 0 ? 'Ragu-ragu / tidak yakin' : 'Tidak, saya tidak mengalami ini';
+    const aIcon = 
+      entry.weight === CF_WEIGHT.YES ? '✅' :
+      entry.weight === CF_WEIGHT.UNSURE ? '🤔' :
+      entry.weight === CF_WEIGHT.NO ? '❌' : '❓';
+    const aClass = 
+      entry.weight === CF_WEIGHT.YES ? 'yes' :
+      entry.weight === CF_WEIGHT.UNSURE ? 'unsure' :
+      entry.weight === CF_WEIGHT.NO ? 'no' : 'unknown';
+    const aText =
+      entry.weight === CF_WEIGHT.YES ? 'Ya, saya mengalami ini' :
+      entry.weight === CF_WEIGHT.UNSURE ? 'Ragu-ragu / tidak yakin' :
+      entry.weight === CF_WEIGHT.NO ? 'Tidak, saya tidak mengalami ini' : 'Tidak diketahui';
     chatEl.innerHTML += `<div class="qa-msg user"><div class="qa-avatar">${aIcon}</div><div class="qa-bubble ${aClass}">${aText}</div></div>`;
   });
 
@@ -126,10 +140,20 @@ function renderQA() {
   setTimeout(() => { const container = document.getElementById('qa-container'); container.scrollTop = container.scrollHeight; }, 50);
 }
 
-function answerQuestion(weight) {
-  if (!qaCurrentSymptom) return;
+function answerQuestion(type) {
+  let weight;
+
+  if (type === 'yes') weight = CF_WEIGHT.YES;
+  else if (type === 'unsure') weight = CF_WEIGHT.UNSURE;
+  else weight = CF_WEIGHT.NO;
+
   qaAnswers[qaCurrentSymptom] = weight;
-  qaHistory.push({ id: qaCurrentSymptom, weight });
+
+  qaHistory.push({
+    id: qaCurrentSymptom,
+    weight
+  });
+
   qaCurrentSymptom = null;
   renderQA();
 }

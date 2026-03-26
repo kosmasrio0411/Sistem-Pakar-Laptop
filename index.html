@@ -1,49 +1,52 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sistem Pakar - Diagnosis Kerusakan Laptop</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistem Pakar - Diagnosis Kerusakan Laptop</title>
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-<!-- TOP BAR -->
-<div class="topbar">
-  <div class="topbar-logo">
-    <div class="icon">🔍</div>
-    SiPakar-Laptop
-  </div>
-  <span style="font-size:12px;color:var(--gray-500)">Sistem Pakar Diagnosis Kerusakan Laptop</span>
-  <span class="topbar-badge">Forward Chaining</span>
-</div>
-
-<!-- STEPS BAR -->
-<div class="steps-bar">
-  <div class="step active" id="step-1" onclick="goTo(1)">
-    <span class="step-num">1</span> Beranda
-  </div>
-  <div class="step" id="step-2" onclick="goTo(2)">
-    <span class="step-num">2</span> Basis Pengetahuan
-  </div>
-  <div class="step" id="step-3" onclick="goTo(3)">
-    <span class="step-num">3</span> Masukkan Gejala
-  </div>
-  <div class="step" id="step-4" onclick="goTo(4)">
-    <span class="step-num">4</span> Hasil Diagnosa
-  </div>
-</div>
-
-<div class="main">
-
-  <!-- PAGE 1: Beranda -->
-  <div class="page active" id="page-1">
-    <div class="hero">
-      <div class="hero-tag">UNIVERSITAS GADJAH MADA — SISTEM PAKAR</div>
-      <h1>Sistem Pakar Diagnosis<br>Kerusakan Laptop</h1>
-      <p>Prototype berbasis Production Rules dengan metode inferensi Forward Chaining dan Certainty Factor untuk mendiagnosis kerusakan laptop secara akurat.</p>
-      <button class="hero-start" onclick="goTo(3)">▶ Mulai Diagnosa</button>
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="topbar-logo">
+      <div class="icon">🔍</div>
+      SiPakar-Laptop
     </div>
+    <span style="font-size:12px;color:var(--gray-500)">Sistem Pakar Diagnosis Kerusakan Laptop</span>
+    <span class="topbar-badge">Forward Chaining</span>
+  </div>
+
+  <!-- STEPS BAR -->
+  <div class="steps-bar">
+    <div class="step active" id="step-1" onclick="goTo(1)">
+      <span class="step-num">1</span> Beranda
+    </div>
+    <div class="step" id="step-2" onclick="goTo(2)">
+      <span class="step-num">2</span> Basis Pengetahuan
+    </div>
+    <div class="step" id="step-3" onclick="goTo(3)">
+      <span class="step-num">3</span> Masukkan Gejala
+    </div>
+    <div class="step" id="step-4" onclick="goTo(4)">
+      <span class="step-num">4</span> Hasil Diagnosa
+    </div>
+  </div>
+
+  <div class="main">
+
+    <!-- home page -->
+    <div class="page active" id="page-1">
+      <div class="hero">
+        <h1>Sistem Pakar Diagnosis<br>Kerusakan Laptop</h1>
+        <p>Dibangun dengan metode inferensi Forward Chaining dan Certainty Factor untuk mendiagnosis kerusakan secara
+          akurat.</p>
+        <button class="hero-start" onclick="goTo(3)">▶ Mulai Diagnosa</button>
+      </div>
+    
 
     <div class="info-cards">
       <div class="info-card">
@@ -84,7 +87,7 @@
     </div>
   </div>
 
-  <!-- PAGE 2: Basis Pengetahuan -->
+  <!-- page 2 knowledge base -->
   <div class="page" id="page-2">
     <div class="section-title">Basis Pengetahuan (Knowledge Base)</div>
 
@@ -94,18 +97,31 @@
       <button class="kb-tab" onclick="switchKB('diagnosa',this)">Daftar Diagnosa</button>
     </div>
 
-    <!-- Gejala -->
+    <!-- gejala -->
     <div class="kb-panel active card" id="kb-gejala" style="padding:0;overflow:hidden">
       <table>
-        <thead><tr><th>Kode</th><th>Gejala</th><th>Kategori</th></tr></thead>
+        <thead>
+          <tr>
+            <th>Kode</th>
+            <th>Gejala</th>
+            <th>Kategori</th>
+          </tr>
+        </thead>
         <tbody id="gejala-table"></tbody>
       </table>
     </div>
 
-    <!-- Rules -->
+    <!-- rules -->
     <div class="kb-panel card" id="kb-rules" style="padding:0;overflow:hidden">
       <table>
-        <thead><tr><th>Rule</th><th>IF (Kondisi Gejala)</th><th>THEN (Diagnosa)</th><th>CF</th></tr></thead>
+        <thead>
+          <tr>
+            <th>Rule</th>
+            <th>IF (Kondisi Gejala)</th>
+            <th>THEN (Diagnosa)</th>
+            <th>CF</th>
+          </tr>
+        </thead>
         <tbody id="rules-table"></tbody>
       </table>
     </div>
@@ -113,7 +129,13 @@
     <!-- Diagnosa -->
     <div class="kb-panel card" id="kb-diagnosa" style="padding:0;overflow:hidden">
       <table>
-        <thead><tr><th>Kode</th><th>Diagnosa</th><th>Penyebab Utama</th></tr></thead>
+        <thead>
+          <tr>
+            <th>Kode</th>
+            <th>Diagnosa</th>
+            <th>Penyebab Utama</th>
+          </tr>
+        </thead>
         <tbody id="diagnosa-table"></tbody>
       </table>
     </div>
@@ -124,17 +146,20 @@
     </div>
   </div>
 
-  <!-- PAGE 3: Tanya Jawab Gejala -->
+  <!-- page 3 qna gejala -->
   <div class="page" id="page-3">
     <div class="section-title">Diagnosis Interaktif</div>
 
     <div class="note-box">
-      💬 <span>Sistem akan mengajukan pertanyaan <strong>satu per satu</strong> mengenai gejala laptop Anda. Jawab dengan <strong>Ya</strong>, <strong>Ragu-ragu</strong>, atau <strong>Tidak</strong>.</span>
+      💬 <span>Sistem akan mengajukan pertanyaan <strong>satu per satu</strong> mengenai gejala laptop Anda. Jawab
+        dengan <strong>Ya</strong>, <strong>Ragu-ragu</strong>, atau <strong>Tidak</strong>.</span>
     </div>
 
     <div class="card" id="qa-container">
       <!-- Progress -->
-      <div class="qa-progress"><div class="qa-progress-fill" id="qa-progress-fill" style="width:0%"></div></div>
+      <div class="qa-progress">
+        <div class="qa-progress-fill" id="qa-progress-fill" style="width:0%"></div>
+      </div>
       <div class="qa-progress-text" id="qa-progress-text">Progress: 0 gejala dijawab</div>
 
       <!-- Chat history -->
@@ -145,9 +170,9 @@
 
       <!-- Answer buttons -->
       <div class="qa-answer-row" id="qa-answer-row" style="display:none">
-        <button class="qa-btn-yes" onclick="answerQuestion(1.0)">✅ Ya</button>
-        <button class="qa-btn-unsure" onclick="answerQuestion(0.4)">🤔 Tidak Tahu</button>
-        <button class="qa-btn-no" onclick="answerQuestion(0.0)">❌ Tidak</button>
+        <button class="qa-btn-yes" onclick="answerQuestion('yes')">✅ Ya</button>
+        <button class="qa-btn-unsure" onclick="answerQuestion('unsure')">🤔 Ragu-ragu</button>
+        <button class="qa-btn-no" onclick="answerQuestion('no')">❌ Tidak</button>
       </div>
     </div>
 
@@ -157,7 +182,7 @@
     </div>
   </div>
 
-  <!-- PAGE 4: Hasil -->
+  <!-- page 4 hasil -->
   <div class="page" id="page-4">
     <div class="section-title">Hasil Diagnosa</div>
     <div id="results-container"></div>
@@ -167,10 +192,10 @@
     </div>
   </div>
 
-</div><!-- /main -->
+  </div><!-- /main -->
 
-<!-- JavaScript: rules.js HARUS dimuat sebelum app.js -->
-<script src="rules.js"></script>
-<script src="app.js"></script>
+  <script src="rules.js"></script>
+  <script src="app.js"></script>
 </body>
+
 </html>
